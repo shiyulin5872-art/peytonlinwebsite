@@ -10,30 +10,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
     
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#F8A1D1',
-                        secondary: '#E077BB9',
-                        dark: '#B55E8D',
-                        light: '#FFF5FA',
-                        gray: {
-                            100: '#F7F8FA',
-                            200: '#FADDEE',
-                            300: '#F2BBD9',
-                            400: '#D98AB7',
-                            500: '#B55E8D',
-                            600: '#7A3E5A',
-                        }
-                    },
-                    fontFamily: {
-                        inter: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#C08497',      // 玫瑰粉棕 —— 主色调，用于按钮、标题、强调
+        secondary: '#6B4E71',    // 紫棕色 —— 副色调，用于hover、导航高亮
+        dark: '#2C2C2C',         // 深灰黑 —— 页脚和文字主色
+        light: '#FAF9F7',        // 奶白色 —— 页面背景底色
+        accent: '#FCECEC',       // 浅粉背景 —— 柔和分区背景或悬浮层
+        gray: {                  // 中性色灰系，阅读感更平衡
+          100: '#F9FAFB',
+          200: '#E5E7EB',
+          300: '#D1D5DB',
+          400: '#9CA3AF',
+          500: '#6B7280',
+          600: '#374151',
+        },
+      },
+      fontFamily: {
+        inter: ['Inter', 'sans-serif'],
+        playfair: ['"Playfair Display"', 'serif'], // 可选：标题字体更有优雅气质
+      },
+      boxShadow: {
+        soft: '0 4px 12px rgba(192, 132, 151, 0.15)', // 柔和粉金阴影
+      },
+    },
+  },
+};
+</script>
     
     <style type="text/tailwindcss">
         @layer utilities {
