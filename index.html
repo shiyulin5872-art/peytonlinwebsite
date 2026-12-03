@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,11 +15,10 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        primary: '#C08497',      // 玫瑰粉棕 —— 主色调，用于按钮、标题、强调
-        secondary: '#6B4E71',    // 紫棕色 —— 副色调，用于hover、导航高亮
-        dark: '#2C2C2C',         // 深灰黑 —— 页脚和文字主色
-        light: '#FAF9F7',        // 奶白色 —— 页面背景底色
-        accent: '#FCECEC',       // 浅粉背景 —— 柔和分区背景或悬浮层
+        primary: '#003057',      // Kean Blue (Pantone 540 C)
+        secondary: '#B9D9EB',    // Columbia Blue (Pantone 290 C)
+        dark: '#003057',         // Kean Blue for dark backgrounds
+        light: '#EDF5FA',        // Columbia Blue tinted with white
         gray: {                  // 中性色灰系，阅读感更平衡
           100: '#F9FAFB',
           200: '#E5E7EB',
@@ -33,7 +33,7 @@ tailwind.config = {
         playfair: ['"Playfair Display"', 'serif'], // 可选：标题字体更有优雅气质
       },
       boxShadow: {
-        soft: '0 4px 12px rgba(192, 132, 151, 0.15)', // 柔和粉金阴影
+        soft: '0 4px 12px rgba(0, 48, 87, 0.15)',
       },
     },
   },
@@ -53,6 +53,13 @@ tailwind.config = {
             }
             .scrollbar-hide::-webkit-scrollbar {
                 display: none;
+            }
+            #navbar.bg-white .navbar-link,
+            #navbar.bg-white #menu-toggle {
+                @apply text-primary;
+            }
+            #navbar.bg-white .navbar-link:hover {
+                @apply underline underline-offset-4;
             }
             .timeline-line {
                 @apply absolute left-5 top-0 bottom-0 w-0.5 bg-primary/30;
@@ -75,23 +82,23 @@ tailwind.config = {
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-4">
-                <a href="#hero" class="text-2xl font-bold text-white text-shadow">Shiyu Lin</a>
+                <a href="#hero" class="navbar-link text-2xl font-bold text-white hover:text-secondary transition-colors">Shiyu Lin</a>
                 
                 <!-- 桌面导航 -->
                 <div class="hidden md:flex space-x-8">
-                    <a href="#about" class="text-white hover:text-secondary transition-colors en">About</a>
-                    <a href="#experience" class="text-white hover:text-secondary transition-colors en">Experience</a>
-                    <a href="#education" class="text-white hover:text-secondary transition-colors en">Education</a>
-                    <a href="#certifications" class="text-white hover:text-secondary transition-colors en">Certificates</a>
-                    <a href="#portfolio" class="text-white hover:text-secondary transition-colors en">Portfolio</a>
-                    <a href="#contact" class="text-white hover:text-secondary transition-colors en">Contact</a>
+                    <a href="#about" class="navbar-link text-white hover:text-secondary transition-colors en">About</a>
+                    <a href="#experience" class="navbar-link text-white hover:text-secondary transition-colors en">Experience</a>
+                    <a href="#education" class="navbar-link text-white hover:text-secondary transition-colors en">Education</a>
+                    <a href="#certifications" class="navbar-link text-white hover:text-secondary transition-colors en">Certificates</a>
+                    <a href="#portfolio" class="navbar-link text-white hover:text-secondary transition-colors en">Portfolio</a>
+                    <a href="#contact" class="navbar-link text-white hover:text-secondary transition-colors en">Contact</a>
                     
-                    <a href="#about" class="text-white hover:text-secondary transition-colors zh hidden">关于我</a>
-                    <a href="#experience" class="text-white hover:text-secondary transition-colors zh hidden">经历</a>
-                    <a href="#education" class="text-white hover:text-secondary transition-colors zh hidden">教育背景</a>
-                    <a href="#certifications" class="text-white hover:text-secondary transition-colors zh hidden">证书</a>
-                    <a href="#portfolio" class="text-white hover:text-secondary transition-colors zh hidden">作品集</a>
-                    <a href="#contact" class="text-white hover:text-secondary transition-colors zh hidden">联系方式</a>
+                    <a href="#about" class="navbar-link text-white hover:text-secondary transition-colors zh hidden">关于我</a>
+                    <a href="#experience" class="navbar-link text-white hover:text-secondary transition-colors zh hidden">经历</a>
+                    <a href="#education" class="navbar-link text-white hover:text-secondary transition-colors zh hidden">教育背景</a>
+                    <a href="#certifications" class="navbar-link text-white hover:text-secondary transition-colors zh hidden">证书</a>
+                    <a href="#portfolio" class="navbar-link text-white hover:text-secondary transition-colors zh hidden">作品集</a>
+                    <a href="#contact" class="navbar-link text-white hover:text-secondary transition-colors zh hidden">联系方式</a>
                 </div>
                 
                 <!-- 移动端菜单按钮 -->
@@ -125,7 +132,7 @@ tailwind.config = {
     <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 z-0">
             <img src="Home Page.png" alt="Campus background" class="w-full h-full object-cover opacity-50">
-            <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-dark/80"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/95 to-primary/65"></div>
         </div>
         
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -150,7 +157,7 @@ tailwind.config = {
                     <span class="en">Contact Me</span>
                     <span class="zh hidden">联系我</span>
                 </a>
-                <a href="#" class="px-8 py-3 bg-secondary text-white font-medium rounded-full hover:bg-opacity-90 transition-all transform hover:-translate-y-1 shadow-lg">
+                <a href="#" class="px-8 py-3 bg-secondary text-primary font-medium rounded-full hover:bg-opacity-90 transition-all transform hover:-translate-y-1 shadow-lg">
                     <span class="en">Download Resume</span>
                     <span class="zh hidden">下载简历</span>
                 </a>
@@ -168,9 +175,9 @@ tailwind.config = {
     <section class="py-16 bg-light">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 en">Testimonials</h2>
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 zh hidden">推荐语</h2>
-                <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary en">Testimonials</h2>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary zh hidden">推荐语</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
             </div>
             
             <div class="max-w-4xl mx-auto">
@@ -201,9 +208,9 @@ tailwind.config = {
                 </div>
                 
                 <div class="lg:w-1/2">
-                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-6 en">About Me</h2>
-                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-6 zh hidden">关于我</h2>
-                    <div class="w-20 h-1 bg-primary mb-8"></div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-6 en">About Me</h2>
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-6 zh hidden">关于我</h2>
+                    <div class="w-20 h-1 bg-secondary mb-8"></div>
                     
                     <p class="text-gray-600 mb-6 text-lg en">
                         Currently pursuing a Bachelor's degree in Marketing, with expertise in brand strategy, consumer insights, and marketing data analysis.
@@ -228,8 +235,8 @@ tailwind.config = {
                     
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <h3 class="font-semibold text-gray-800 mb-2 en">Expertise</h3>
-                            <h3 class="font-semibold text-gray-800 mb-2 zh hidden">专业技能</h3>
+                            <h3 class="font-semibold text-primary mb-2 en">Expertise</h3>
+                            <h3 class="font-semibold text-primary mb-2 zh hidden">专业技能</h3>
                             <ul class="space-y-2">
                                 <li class="flex items-center text-gray-600">
                                     <i class="fa fa-check text-primary mr-2"></i>
@@ -249,8 +256,8 @@ tailwind.config = {
                             </ul>
                         </div>
                         <div>
-                            <h3 class="font-semibold text-gray-800 mb-2 en">Tools</h3>
-                            <h3 class="font-semibold text-gray-800 mb-2 zh hidden">工具</h3>
+                            <h3 class="font-semibold text-primary mb-2 en">Tools</h3>
+                            <h3 class="font-semibold text-primary mb-2 zh hidden">工具</h3>
                             <ul class="space-y-2">
                                 <li class="flex items-center text-gray-600">
                                     <i class="fa fa-check text-primary mr-2"></i>
@@ -276,12 +283,12 @@ tailwind.config = {
     </section>
 
     <!-- 经历 -->
-    <section id="experience" class="py-20 bg-gray-50">
+    <section id="experience" class="py-20 bg-light">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 en">Work Experience</h2>
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 zh hidden">工作经历</h2>
-                <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary en">Work Experience</h2>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary zh hidden">工作经历</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
             </div>
             
             <!-- 时间轴设计 -->
@@ -296,8 +303,8 @@ tailwind.config = {
                             <div class="flex items-center mb-4 sm:mb-0">
                                 <img src="Capgemini.png" alt="Capgemini" class="w-12 h-12 mr-4 rounded">
                                 <div>
-                                    <h3 class="font-bold text-gray-800 en">Business Analysis Consultant (Internship)</h3>
-                                    <h3 class="font-bold text-gray-800 zh hidden">商业分析顾问（实习）</h3>
+                                    <h3 class="font-bold text-primary en">Business Analysis Consultant (Internship)</h3>
+                                    <h3 class="font-bold text-primary zh hidden">商业分析顾问（实习）</h3>
                                     <p class="text-primary font-medium">Capgemini</p>
                                 </div>
                             </div>
@@ -305,8 +312,8 @@ tailwind.config = {
                         </div>
                         
                         <div class="experience-content hidden">
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Key Responsibilities:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">主要任务：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Key Responsibilities:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">主要任务：</h4>
                             <ul class="list-disc pl-5 mb-4 text-gray-600 space-y-1 en">
                                 <li>Supported consultant team in market research and data compilation</li>
                                 <li>Assisted in writing presentations and client proposals</li>
@@ -318,8 +325,8 @@ tailwind.config = {
                                 <li>分析产业趋势，提供初步洞察给专案团队</li>
                             </ul>
                             
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Achievements:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">成就摘要：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Achievements:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">成就摘要：</h4>
                             <ul class="list-disc pl-5 text-gray-600 space-y-1 en">
                                 <li>Completed financial system analysis report for FMCG brand</li>
                                 <li>Wrote 175-page digital transformation plan</li>
@@ -348,8 +355,8 @@ tailwind.config = {
                             <div class="flex items-center mb-4 sm:mb-0">
                                 <img src="JBJ.png" alt="JBJ Soul Kitchen" class="w-12 h-12 mr-4 rounded">
                                 <div>
-                                    <h3 class="font-bold text-gray-800 en">Marketing Communication Position (Part-time)</h3>
-                                    <h3 class="font-bold text-gray-800 zh hidden">营销传播专员（兼职）</h3>
+                                    <h3 class="font-bold text-primary en">Marketing Communication Position (Part-time)</h3>
+                                    <h3 class="font-bold text-primary zh hidden">营销传播专员（兼职）</h3>
                                     <p class="text-primary font-medium">JBJ Soul Kitchen</p>
                                 </div>
                             </div>
@@ -357,8 +364,8 @@ tailwind.config = {
                         </div>
                         
                         <div class="experience-content hidden">
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Key Responsibilities:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">主要任务：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Key Responsibilities:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">主要任务：</h4>
                             <ul class="list-disc pl-5 mb-4 text-gray-600 space-y-1 en">
                                 <li>Conducted market research and data analysis</li>
                                 <li>Analyzed company operation issues</li>
@@ -370,8 +377,8 @@ tailwind.config = {
                                 <li>提出传播策略与消费者洞察</li>
                             </ul>
                             
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Achievements:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">成就摘要：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Achievements:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">成就摘要：</h4>
                             <ul class="list-disc pl-5 text-gray-600 space-y-1 en">
                                 <li>Completed brand communication plan and assisted in implementation</li>
                                 <li>Increased social media engagement rate by 25%</li>
@@ -398,8 +405,8 @@ tailwind.config = {
                             <div class="flex items-center mb-4 sm:mb-0">
                                 <img src="Publicis logo.png" alt="Publicis Groupe" class="w-12 h-12 mr-4 rounded">
                                 <div>
-                                    <h3 class="font-bold text-gray-800 en">Account Executive (Internship)</h3>
-                                    <h3 class="font-bold text-gray-800 zh hidden">客户执行（实习）</h3>
+                                    <h3 class="font-bold text-primary en">Account Executive (Internship)</h3>
+                                    <h3 class="font-bold text-primary zh hidden">客户执行（实习）</h3>
                                     <p class="text-primary font-medium">Publicis Groupe</p>
                                 </div>
                             </div>
@@ -407,8 +414,8 @@ tailwind.config = {
                         </div>
                         
                         <div class="experience-content hidden">
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Key Responsibilities:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">主要任务：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Key Responsibilities:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">主要任务：</h4>
                             <ul class="list-disc pl-5 mb-4 text-gray-600 space-y-1 en">
                                 <li>Conducted product and user research for brands</li>
                                 <li>Responsible for data analysis and assisting with advertising placement</li>
@@ -420,8 +427,8 @@ tailwind.config = {
                                 <li>制作广告素材与活动视觉稿</li>
                             </ul>
                             
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Achievements:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">成就摘要：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Achievements:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">成就摘要：</h4>
                             <ul class="list-disc pl-5 text-gray-600 space-y-1 en">
                                 <li>Created communication plans for 5 Fortune 500 brands</li>
                                 <li>Produced over 200 advertising placements and location plans</li>
@@ -450,8 +457,8 @@ tailwind.config = {
                             <div class="flex items-center mb-4 sm:mb-0">
                                 <img src="Fushi logo.png" alt="L'Oreal" class="w-12 h-12 mr-4 rounded">
                                 <div>
-                                    <h3 class="font-bold text-gray-800 en">New Media Editor(Internship)</h3>
-                                    <h3 class="font-bold text-gray-800 zh hidden">新媒体运营(实习）</h3>
+                                    <h3 class="font-bold text-primary en">New Media Editor(Internship)</h3>
+                                    <h3 class="font-bold text-primary zh hidden">新媒体运营(实习）</h3>
                                     <p class="text-primary font-medium">Shanghai Fushi Network Technology</p>
                                 </div>
                             </div>
@@ -459,8 +466,8 @@ tailwind.config = {
                         </div>
                         
                         <div class="experience-content hidden">
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Key Responsibilities:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">主要任务：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Key Responsibilities:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">主要任务：</h4>
                             <ul class="list-disc pl-5 mb-4 text-gray-600 space-y-1 en">
                                 <li>Assist the operation team in planning content for social platforms</li>
                                 <li>Produce visual and data reports</li>
@@ -470,8 +477,8 @@ tailwind.config = {
                                 <li>製作視覺與數據報告</li>
                             </ul>
                             
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Achievements:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">成就摘要：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Achievements:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">成就摘要：</h4>
                             <ul class="list-disc pl-5 text-gray-600 space-y-1 en">
                                 <li>Independently responsible for several new media tweets, each with over ten thousand views</li>
                                 <li>The designed visual data report was used by the supervisor for the client briefing</li>
@@ -500,9 +507,9 @@ tailwind.config = {
                             <div class="flex items-center mb-4 sm:mb-0">
                                 <img src="Kean.png" alt="Kean" class="w-12 h-12 mr-4 rounded">
                                 <div>
-                                    <h3 class="font-bold text-gray-800 en">Operating Assistant(Part-time)</h3>
+                                    <h3 class="font-bold text-primary en">Operating Assistant(Part-time)</h3>
 </h3>
-                                    <h3 class="font-bold text-gray-800 zh hidden">运营助理(兼职)</h3>
+                                    <h3 class="font-bold text-primary zh hidden">运营助理(兼职)</h3>
                                     <p class="text-primary font-medium">Wenzhou-kean University Alumni Association</p>
 </p>
                                 </div>
@@ -511,8 +518,8 @@ tailwind.config = {
                         </div>
                         
                         <div class="experience-content hidden">
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Key Responsibilities:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">主要任务：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Key Responsibilities:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">主要任务：</h4>
                             <ul class="list-disc pl-5 mb-4 text-gray-600 space-y-1 en">
                                 <li>Assisted in managing social media accounts and content creation</li>
                                 <li>Record the stories related to alumni, organize and post them on the official account</li>
@@ -524,8 +531,8 @@ tailwind.config = {
                                 <li>视频剪辑和海报设计</li>
                             </ul>
                             
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Achievements:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">成就摘要：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Achievements:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">成就摘要：</h4>
                             <ul class="list-disc pl-5 text-gray-600 space-y-1 en">
                                 <li>Responsible for content marketing, with a single tweet receiving 1,000 clicks</li>
                                 <li>The video completion rate is nearly 100%</li>
@@ -554,8 +561,8 @@ tailwind.config = {
                             <div class="flex items-center mb-4 sm:mb-0">
                                 <img src="Kean.png" alt="Kean" class="w-12 h-12 mr-4 rounded">
                                 <div>
-                                    <h3 class="font-bold text-gray-800 en">Planning Assistant(Part-time)</h3>
-                                    <h3 class="font-bold text-gray-800 zh hidden">策划助理（兼职）</h3>
+                                    <h3 class="font-bold text-primary en">Planning Assistant(Part-time)</h3>
+                                    <h3 class="font-bold text-primary zh hidden">策划助理（兼职）</h3>
                                     <p class="text-primary font-medium">Student Affairs Department of Wenzhou-Kean University</p>
                                 </div>
                             </div>
@@ -563,8 +570,8 @@ tailwind.config = {
                         </div>
                         
                         <div class="experience-content hidden">
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Key Responsibilities:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">主要任务：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Key Responsibilities:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">主要任务：</h4>
                             <ul class="list-disc pl-5 mb-4 text-gray-600 space-y-1 en">
                                 <li>Be responsible for the design of activity plans</li>
                                 <li>Assist teachers and students in solving problems related to activity planning and processes</li>
@@ -575,8 +582,8 @@ tailwind.config = {
                                 <li>協調團隊資源，確保活動順利落地</li>
                             </ul>
                             
-                            <h4 class="font-semibold text-gray-800 mb-2 en">Achievements:</h4>
-                            <h4 class="font-semibold text-gray-800 mb-2 zh hidden">成就摘要：</h4>
+                            <h4 class="font-semibold text-primary mb-2 en">Achievements:</h4>
+                            <h4 class="font-semibold text-primary mb-2 zh hidden">成就摘要：</h4>
                             <ul class="list-disc pl-5 text-gray-600 space-y-1 en">
                                 <li>Organized 10 campus activities</li>
                                 <li>With the enthusiastic participation of the school students, 2,000 design drafts were collected</li>
@@ -604,9 +611,9 @@ tailwind.config = {
     <section id="education" class="py-20 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 en">Education</h2>
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 zh hidden">教育背景</h2>
-                <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary en">Education</h2>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary zh hidden">教育背景</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -616,9 +623,9 @@ tailwind.config = {
                         <img src="wenzhou.png" alt="Wenzhou-Kean University" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="font-bold text-gray-800 text-xl mb-2 en">Wenzhou-Kean University</h3>
+                        <h3 class="font-bold text-primary text-xl mb-2 en">Wenzhou-Kean University</h3>
                     </h3>
-                        <h3 class="font-bold text-gray-800 text-xl mb-2 zh hidden">温州肯恩大学</h3>
+                        <h3 class="font-bold text-primary text-xl mb-2 zh hidden">温州肯恩大学</h3>
                         <p class="text-primary font-medium mb-3">B.S. Marketing | 2022 – 2026</p>
                         
                         <div class="mb-4">
@@ -631,8 +638,8 @@ tailwind.config = {
                             </div>
                         </div>
                         
-                        <h4 class="font-semibold text-gray-800 mb-2 en">Honors:</h4>
-                        <h4 class="font-semibold text-gray-800 mb-2 zh hidden">荣誉：</h4>
+                        <h4 class="font-semibold text-primary mb-2 en">Honors:</h4>
+                        <h4 class="font-semibold text-primary mb-2 zh hidden">荣誉：</h4>
                         <ul class="list-disc pl-5 text-gray-600 space-y-1 en">
                             <li>Dean's List</li>
                             <li>Inspiration and Innovation Scholarship (2024/2025)</li>
@@ -654,9 +661,9 @@ tailwind.config = {
                         <img src="KU.png" alt="Kean University" class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="font-bold text-gray-800 text-xl mb-2 en">Kean University, USA</h3>
+                        <h3 class="font-bold text-primary text-xl mb-2 en">Kean University, USA</h3>
                     </h3>
-                        <h3 class="font-bold text-gray-800 text-xl mb-2 zh hidden">美国肯恩大学</h3>
+                        <h3 class="font-bold text-primary text-xl mb-2 zh hidden">美国肯恩大学</h3>
                         <p class="text-primary font-medium mb-3">Exchange Student | 2025</p>
 
                        <div class="mb-4">
@@ -685,8 +692,8 @@ tailwind.config = {
             
             <!-- 学术参与 -->
             <div class="mt-16 max-w-5xl mx-auto">
-                <h3 class="text-xl font-bold text-gray-800 mb-6 text-center en">Academic Participation</h3>
-                <h3 class="text-xl font-bold text-gray-800 mb-6 text-center zh hidden">学术参与</h3>
+                <h3 class="text-xl font-bold text-primary mb-6 text-center en">Academic Participation</h3>
+                <h3 class="text-xl font-bold text-primary mb-6 text-center zh hidden">学术参与</h3>
                 
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     <div class="bg-white p-4 rounded-lg shadow hover:shadow-md transition-shadow text-center">
@@ -722,12 +729,12 @@ tailwind.config = {
     </section>
 
     <!-- 证照与认证 -->
-    <section id="certifications" class="py-20 bg-gray-50">
+    <section id="certifications" class="py-20 bg-light">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 en">Certificates</h2>
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 zh hidden">证书</h2>
-                <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary en">Certificates</h2>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary zh hidden">证书</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
             </div>
             
             <!-- 可滚动证书画廊 -->
@@ -740,7 +747,7 @@ tailwind.config = {
                                 <img src="Ads.png" alt="Google Ads" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">Google Ads Search Certification</h3>
+                                <h3 class="font-bold text-primary mb-2">Google Ads Search Certification</h3>
                                 <p class="text-gray-500 text-sm mb-3">Google</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2024</span>
@@ -755,7 +762,7 @@ tailwind.config = {
                                  <img src="bmc.png" alt="BMC" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">Bloomberg Market Concepts (BMC)</h3>
+                                <h3 class="font-bold text-primary mb-2">Bloomberg Market Concepts (BMC)</h3>
                                 <p class="text-gray-500 text-sm mb-3">Bloomberg</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2024</span>
@@ -770,7 +777,7 @@ tailwind.config = {
                                 <img src="ASU.png" alt="Project management" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">Project Management Basics</h3>
+                                <h3 class="font-bold text-primary mb-2">Project Management Basics</h3>
                                 <p class="text-gray-500 text-sm mb-3">Arizona State University</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2024</span>
@@ -785,7 +792,7 @@ tailwind.config = {
                                 <img src="mail.png" alt="Project management" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">Applied Marketing Mail</h3>
+                                <h3 class="font-bold text-primary mb-2">Applied Marketing Mail</h3>
                                 <p class="text-gray-500 text-sm mb-3">Direct Effect</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2024</span>
@@ -800,7 +807,7 @@ tailwind.config = {
                                 <img src="ai.png" alt="Project management" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">Ethics of AI</h3>
+                                <h3 class="font-bold text-primary mb-2">Ethics of AI</h3>
                                 <p class="text-gray-500 text-sm mb-3">University of Helsinki</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2023</span>
@@ -815,7 +822,7 @@ tailwind.config = {
                                 <img src="fight.png" alt="Project management" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">FIGHTING INFLAMMATION</h3>
+                                <h3 class="font-bold text-primary mb-2">FIGHTING INFLAMMATION</h3>
                                 <p class="text-gray-500 text-sm mb-3">Harvard University</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2023</span>
@@ -830,7 +837,7 @@ tailwind.config = {
                                 <img src="6week.png" alt="Project management" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">Knowledge of Healthy Eating</h3>
+                                <h3 class="font-bold text-primary mb-2">Knowledge of Healthy Eating</h3>
                                 <p class="text-gray-500 text-sm mb-3">Harvard University</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2023</span>
@@ -845,7 +852,7 @@ tailwind.config = {
                                 <img src="coffee.png" alt="Project management" class="w-full h-full object-cover rounded mb-3 mx-auto">
                             </div>
                             <div class="p-5">
-                                <h3 class="font-bold text-gray-800 mb-2">Coffee Roast and Blend</h3>
+                                <h3 class="font-bold text-primary mb-2">Coffee Roast and Blend</h3>
                                 <p class="text-gray-500 text-sm mb-3">Starbucks &amp; ASU</p>
                                 <div class="flex justify-between items-center">
                                     <span class="text-xs text-gray-400">Issued: 2023</span>
@@ -865,8 +872,8 @@ tailwind.config = {
             
             <!-- 志愿者和课外活动 -->
             <div class="mt-20">
-                <h3 class="text-xl font-bold text-gray-800 mb-8 text-center en">Volunteer &amp; Extracurricular Activities</h3>
-                <h3 class="text-xl font-bold text-gray-800 mb-8 text-center zh hidden">志愿者和课外活动</h3>
+                <h3 class="text-xl font-bold text-primary mb-8 text-center en">Volunteer &amp; Extracurricular Activities</h3>
+                <h3 class="text-xl font-bold text-primary mb-8 text-center zh hidden">志愿者和课外活动</h3>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
                     <div class="bg-white p-5 rounded-lg shadow hover:shadow-md transition-shadow">
@@ -875,8 +882,8 @@ tailwind.config = {
                                 <i class="fa fa-university text-primary text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-gray-800 en">CTL Art Museum Volunteer</h4>
-                                <h4 class="font-semibold text-gray-800 zh hidden">陈天龙美术馆志愿者</h4>
+                                <h4 class="font-semibold text-primary en">CTL Art Museum Volunteer</h4>
+                                <h4 class="font-semibold text-primary zh hidden">陈天龙美术馆志愿者</h4>
                                 <p class="text-gray-500 text-sm">2022-2023</p>
                             </div>
                         </div>
@@ -894,8 +901,8 @@ tailwind.config = {
                                 <i class="fa fa-users text-primary text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-gray-800 en">French Club President</h4>
-                                <h4 class="font-semibold text-gray-800 zh hidden">法语俱乐部社长</h4>
+                                <h4 class="font-semibold text-primary en">French Club President</h4>
+                                <h4 class="font-semibold text-primary zh hidden">法语俱乐部社长</h4>
                                 <p class="text-gray-500 text-sm">2023-2025</p>
                             </div>
                         </div>
@@ -913,8 +920,8 @@ tailwind.config = {
                                 <i class="fa fa-heartbeat text-primary text-xl"></i>
                             </div>
                             <div>
-                              <h4 class="font-semibold text-gray-800 en">Wenzhou Marathon Fun Run</h4>
-                              <h4 class="font-semibold text-gray-800 zh hidden">温州马拉松欢乐跑</h4>
+                              <h4 class="font-semibold text-primary en">Wenzhou Marathon Fun Run</h4>
+                              <h4 class="font-semibold text-primary zh hidden">温州马拉松欢乐跑</h4>
                                 <p class="text-gray-500 text-sm">2023</p>
                             </div>
                         </div>
@@ -932,8 +939,8 @@ tailwind.config = {
                                 <i class="fa fa-heartbeat text-primary text-xl"></i>
                             </div>
                             <div>
-                              <h4 class="font-semibold text-gray-800 en">MGM Day Volunteer</h4>
-                              <h4 class="font-semibold text-gray-800 zh hidden">MGM Day志願者</h4>
+                              <h4 class="font-semibold text-primary en">MGM Day Volunteer</h4>
+                              <h4 class="font-semibold text-primary zh hidden">MGM Day志願者</h4>
                                 <p class="text-gray-500 text-sm">2022</p>
                             </div>
                         </div>
@@ -953,9 +960,9 @@ tailwind.config = {
     <section id="portfolio" class="py-20 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 en">Portfolio</h2>
-                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 zh hidden">作品集</h2>
-                <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary en">Portfolio</h2>
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary zh hidden">作品集</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
    
             </div>
             
@@ -972,8 +979,8 @@ tailwind.config = {
                             </a>
                         </div>
                     </div>
-                    <h3 class="font-bold text-gray-800 mb-1 en">Digital Marketing Multichannel Campaign</h3>
-                    <h3 class="font-bold text-gray-800 mb-1 zh hidden">数字营销多渠道 campaign</h3>
+                    <h3 class="font-bold text-primary mb-1 en">Digital Marketing Multichannel Campaign</h3>
+                    <h3 class="font-bold text-primary mb-1 zh hidden">数字营销多渠道 campaign</h3>
                     <p class="text-gray-500 text-sm">Marketing Strategy</p>
                 </div>
                 
@@ -988,8 +995,8 @@ tailwind.config = {
                             </a>
                         </div>
                     </div>
-                    <h3 class="font-bold text-gray-800 mb-1 en">Website Design</h3>
-                    <h3 class="font-bold text-gray-800 mb-1 zh hidden">网站设计</h3>
+                    <h3 class="font-bold text-primary mb-1 en">Website Design</h3>
+                    <h3 class="font-bold text-primary mb-1 zh hidden">网站设计</h3>
                     <p class="text-gray-500 text-sm">UX/UI Design</p>
                 </div>
                 
@@ -1004,8 +1011,8 @@ tailwind.config = {
                             </a>
                         </div>
                     </div>
-                    <h3 class="font-bold text-gray-800 mb-1 en">Business Poster Design</h3>
-                    <h3 class="font-bold text-gray-800 mb-1 zh hidden">商业海报设计</h3>
+                    <h3 class="font-bold text-primary mb-1 en">Business Poster Design</h3>
+                    <h3 class="font-bold text-primary mb-1 zh hidden">商业海报设计</h3>
                     <p class="text-gray-500 text-sm">Graphic Design</p>
                 </div>
                 
@@ -1020,8 +1027,8 @@ tailwind.config = {
                             </a>
                         </div>
                     </div>
-                    <h3 class="font-bold text-gray-800 mb-1 en">Brand Design</h3>
-                    <h3 class="font-bold text-gray-800 mb-1 zh hidden">品牌设计</h3>
+                    <h3 class="font-bold text-primary mb-1 en">Brand Design</h3>
+                    <h3 class="font-bold text-primary mb-1 zh hidden">品牌设计</h3>
                     <p class="text-gray-500 text-sm">Branding</p>
                 </div>
                 
@@ -1036,8 +1043,8 @@ tailwind.config = {
                             </a>
                         </div>
                     </div>
-                    <h3 class="font-bold text-gray-800 mb-1 en">Business Plan</h3>
-                    <h3 class="font-bold text-gray-800 mb-1 zh hidden">商业计划</h3>
+                    <h3 class="font-bold text-primary mb-1 en">Business Plan</h3>
+                    <h3 class="font-bold text-primary mb-1 zh hidden">商业计划</h3>
                     <p class="text-gray-500 text-sm">Strategic Planning</p>
                 </div>
             </div>
@@ -1065,22 +1072,22 @@ tailwind.config = {
                         <div>
                             <label for="name" class="block text-sm font-medium text-gray-300 mb-1 en">Name</label>
                             <label for="name" class="block text-sm font-medium text-gray-300 mb-1 zh hidden">姓名</label>
-                            <input type="text" id="name" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-white" placeholder="Your name">
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-white/10 border border-white/20 placeholder:text-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-white" placeholder="Your name">
                         </div>
                         
                         <div>
                             <label for="email" class="block text-sm font-medium text-gray-300 mb-1 en">Email</label>
                             <label for="email" class="block text-sm font-medium text-gray-300 mb-1 zh hidden">邮箱</label>
-                            <input type="email" id="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-white" placeholder="Your email">
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-white/10 border border-white/20 placeholder:text-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-white" placeholder="Your email">
                         </div>
                         
                         <div>
                             <label for="message" class="block text-sm font-medium text-gray-300 mb-1 en">Message</label>
                             <label for="message" class="block text-sm font-medium text-gray-300 mb-1 zh hidden">留言</label>
-                            <textarea id="message" rows="5" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-white" placeholder="Your message"></textarea>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 bg-white/10 border border-white/20 placeholder:text-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-white" placeholder="Your message"></textarea>
                         </div>
                         
-                        <button type="submit" class="w-full bg-secondary hover:bg-secondary/90 text-white font-medium py-3 px-6 rounded-lg transition-colors transform hover:-translate-y-1 duration-300">
+                        <button type="submit" class="w-full bg-secondary hover:bg-secondary/90 text-primary font-medium py-3 px-6 rounded-lg transition-colors transform hover:-translate-y-1 duration-300">
                             <span class="en">Send Message</span>
                             <span class="zh hidden">发送消息</span>
                         </button>
@@ -1088,41 +1095,41 @@ tailwind.config = {
                 </div>
                 
                 <div>
-                    <div class="bg-gray-800 rounded-xl p-8 h-full">
+                    <div class="bg-white/10 rounded-xl p-8 h-full">
                         <h3 class="text-xl font-bold mb-6 text-white en">Contact Information</h3>
                         <h3 class="text-xl font-bold mb-6 text-white zh hidden">联系信息</h3>
                         
                         <div class="space-y-6">
                             <div class="flex items-start">
-                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
                                     <i class="fa fa-envelope text-secondary"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-gray-300 mb-1 en">Email</h4>
                                     <h4 class="font-medium text-gray-300 mb-1 zh hidden">邮箱</h4>
-                                    <p class="text-gray-400">1235872@wku.edu.cn</p>
+                                    <p class="text-gray-300">1235872@wku.edu.cn</p>
                                 </div>
                             </div>
                             
                             <div class="flex items-start">
-                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
                                     <i class="fa fa-linkedin text-secondary"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-gray-300 mb-1 en">LinkedIn</h4>
                                     <h4 class="font-medium text-gray-300 mb-1 zh hidden">领英</h4>
-                                    <p class="text-gray-400">linkedin.com/in/shiyulin</p>
+                                    <p class="text-gray-300">linkedin.com/in/shiyulin</p>
                                 </div>
                             </div>
                             
                             <div class="flex items-start">
-                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                                <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center mr-4 mt-1 flex-shrink-0">
                                     <i class="fa fa-weixin text-secondary"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-medium text-gray-300 mb-1 en">WeChat</h4>
                                     <h4 class="font-medium text-gray-300 mb-1 zh hidden">微信</h4>
-                                    <p class="text-gray-400">syuu524</p>
+                                    <p class="text-gray-300">syuu524</p>
                                 </div>
                             </div>
                         </div>
@@ -1131,16 +1138,16 @@ tailwind.config = {
                             <h4 class="font-medium text-gray-300 mb-4 en">Connect with me</h4>
                             <h4 class="font-medium text-gray-300 mb-4 zh hidden">与我连接</h4>
                             <div class="flex space-x-4">
-                                <a href="#" class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/40 transition-colors">
+                                <a href="#" class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center hover:bg-secondary/30 transition-colors">
                                     <i class="fa fa-linkedin text-secondary"></i>
                                 </a>
-                                <a href="#" class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/40 transition-colors">
+                                <a href="#" class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center hover:bg-secondary/30 transition-colors">
                                     <i class="fa fa-instagram text-secondary"></i>
                                 </a>
-                                <a href="#" class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/40 transition-colors">
+                                <a href="#" class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center hover:bg-secondary/30 transition-colors">
                                     <i class="fa fa-twitter text-secondary"></i>
                                 </a>
-                                <a href="#" class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center hover:bg-primary/40 transition-colors">
+                                <a href="#" class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center hover:bg-secondary/30 transition-colors">
                                     <i class="fa fa-weixin text-secondary"></i>
                                 </a>
                             </div>
@@ -1149,10 +1156,10 @@ tailwind.config = {
                         <div class="mt-12 pt-8 border-t border-gray-700">
                             <h3 class="text-xl font-bold mb-4 text-white en">Let's Connect &amp; Collaborate!</h3>
                             <h3 class="text-xl font-bold mb-4 text-white zh hidden">让我们连接与合作！</h3>
-                            <p class="text-gray-400 en">
+                            <p class="text-gray-300 en">
                                 I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
                             </p>
-                            <p class="text-gray-400 zh hidden">
+                            <p class="text-gray-300 zh hidden">
                                 我始终乐于讨论新项目、创意想法或参与您愿景的机会。
                             </p>
                         </div>
@@ -1163,7 +1170,7 @@ tailwind.config = {
     </section>
 
     <!-- 页脚 -->
-    <footer class="bg-gray-800 text-gray-400 py-8">
+    <footer class="bg-dark text-secondary border-t border-white/20 py-8">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <p class="mb-4 md:mb-0 en">© 2025 Shiyu Lin. All rights reserved.</p>
@@ -1199,23 +1206,11 @@ tailwind.config = {
                 navbar.classList.add('bg-white', 'shadow-md');
                 navbar.classList.remove('bg-transparent');
                 
-                // 改变导航链接颜色
-                document.querySelectorAll('#navbar a').forEach(link => {
-                    link.classList.remove('text-white');
-                    link.classList.add('text-gray-600');
-                });
-                
                 backToTop.classList.remove('opacity-0', 'invisible');
                 backToTop.classList.add('opacity-100', 'visible');
             } else {
                 navbar.classList.remove('bg-white', 'shadow-md');
                 navbar.classList.add('bg-transparent');
-                
-                // 恢复导航链接颜色
-                document.querySelectorAll('#navbar a').forEach(link => {
-                    link.classList.add('text-white');
-                    link.classList.remove('text-gray-600');
-                });
                 
                 backToTop.classList.add('opacity-0', 'invisible');
                 backToTop.classList.remove('opacity-100', 'visible');
